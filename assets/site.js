@@ -1,54 +1,297 @@
-(()=>{'use strict';
-const langButton=document.querySelector('.lang-toggle'),menu=document.querySelector('.mobile-menu'),nav=document.querySelector('.site-nav');
-let lang=sessionStorage.getItem('gfc-lang')==='pt'?'pt':'en';
-/* ---------- PT translation ----------
-   1) elements with data-en / data-pt are swapped as before;
-   2) every other text node, attribute (aria-label, title, alt) and the page title are translated
-      through the PT dictionary below (exact English text -> Portuguese). To translate a new
-      sentence, add one line "English text": "Texto em português". Names, tools and paper
-      titles are intentionally left as they are. In PT mode, gfcMissing() in the console lists
-      visible English text that is not in the dictionary yet. */
-const PT={"ABOUT": "SOBRE","RESUME": "CURRÍCULO","PUBLICATIONS": "PUBLICAÇÕES","PROJECTS": "PROJETOS","Projects": "Projetos","Resume": "Currículo","Research": "Pesquisa","Publications": "Publicações","MAIN INTERESTS": "PRINCIPAIS INTERESSES","Complex Networks, Graph Neural Networks, Spatio-Temporal Learning, Machine Learning, Computational Physics.": "Redes Complexas, Redes Neurais de Grafos, Aprendizado Espaço-Temporal, Aprendizado de Máquina, Física Computacional.","01 / ABOUT": "01 / SOBRE","WELCOME TO MY PERSONAL PAGE": "BEM-VINDO À MINHA PÁGINA PESSOAL","Hello, I'm": "Olá, eu sou","I explore the structure and dynamics of complex systems through network science, machine learning, and mathematical modeling.": "Exploro a estrutura e a dinâmica de sistemas complexos por meio da ciência de redes, do aprendizado de máquina e da modelagem matemática.","PHYSICS × COMPUTER SCIENCE": "FÍSICA × CIÊNCIA DA COMPUTAÇÃO","AFFILIATION": "AFILIAÇÃO","M.Sc. student in Computer Science and CAPES fellow at the": "Mestrando em Ciência da Computação e bolsista CAPES na","Federal University of Ouro Preto (UFOP)": "Universidade Federal de Ouro Preto (UFOP)",". Researcher at the Intelligent Systems Computing Laboratory (CSILab), advised by Prof. Vander Luis de Souza Freitas.": ". Pesquisador no Laboratório de Computação de Sistemas Inteligentes (CSILab), orientado pelo Prof. Vander Luis de Souza Freitas.","RESEARCH INTERESTS": "INTERESSES DE PESQUISA","Graph Neural Networks, Spatio-Temporal Learning, Time-Series Forecasting, Complex Networks, Graph Spectral Analysis, Scientific Machine Learning, and Computational Physics.": "Redes Neurais de Grafos, Aprendizado Espaço-Temporal, Previsão de Séries Temporais, Redes Complexas, Análise Espectral de Grafos, Aprendizado de Máquina Científico e Física Computacional.","ACADEMIC DETAILS": "DETALHES ACADÊMICOS","Institution": "Instituição","Address": "Endereço","Campus Universitário Morro do Cruzeiro, Ouro Preto, Minas Gerais, Brazil": "Campus Universitário Morro do Cruzeiro, Ouro Preto, Minas Gerais, Brasil","Email": "E-mail","Advisor": "Orientador","CV (PDF) ↗": "Currículo (PDF) ↗","02 / CURRENT WORK": "02 / TRABALHO ATUAL","Research at the intersection of": "Pesquisa na interseção entre","graphs and time.": "grafos e tempo.","My master's research benchmarks spatio-temporal graph neural networks across heterogeneous graph domains, studying the effects of architecture, graph topology, spectral structure, and historical context on forecasting.": "Minha pesquisa de mestrado avalia redes neurais de grafos espaço-temporais em domínios de grafos heterogêneos, estudando os efeitos da arquitetura, da topologia do grafo, da estrutura espectral e do contexto histórico na previsão.","STGNN architectures in the published benchmark": "arquiteturas de STGNN no benchmark publicado","published academic contributions": "contribuições acadêmicas publicadas","Explore publications ↗": "Explorar publicações ↗","03 / NETWORK PLAYGROUND": "03 / LABORATÓRIO DE REDES","A living": "Uma rede","network.": "viva.","Stochastic communities drift upward. Nearby disconnected nodes form translucent edges. Move the cursor to gently reshape the neighborhoods.": "Comunidades estocásticas sobem à deriva. Nós desconectados próximos formam arestas translúcidas. Mova o cursor para remodelar suavemente as vizinhanças.","SBM · DYNAMIC PROXIMITY": "SBM · PROXIMIDADE DINÂMICA","Forecasting": "Previsão","Spatiotemporal GNN Forecasting": "Previsão com GNNs Espaço-Temporais","GitHub repository ↗": "Repositório no GitHub ↗","Epidemiological Models in Temporal Mobility Networks": "Modelos Epidemiológicos em Redes de Mobilidade Temporais","Network science": "Ciência de redes","Complex Networks": "Redes Complexas","Machine learning": "Aprendizado de máquina","Neural Networks and Deep Learning": "Redes Neurais e Aprendizado Profundo","Data science": "Ciência de dados","Data Mining": "Mineração de Dados","Computer vision": "Visão computacional","Digital Image Processing": "Processamento Digital de Imagens","Algorithms": "Algoritmos","Algorithm Design and Analysis": "Projeto e Análise de Algoritmos","Optimization": "Otimização","Introduction to Optimization": "Introdução à Otimização","Computational physics": "Física computacional","Physics": "Física","02 / RESEARCH": "02 / PESQUISA","2025 — PRESENT": "2025 — ATUAL","Spatiotemporal Graph Forecasting": "Previsão em Grafos Espaço-Temporais","Research repository ↗": "Repositório da pesquisa ↗","River-Level Forecasting": "Previsão de Nível de Rio","Temporal Mobility and Epidemiology": "Mobilidade Temporal e Epidemiologia","03 / PUBLICATIONS": "03 / PUBLICAÇÕES","BRACIS 2026 · Intelligent Systems · LNCS 17106 · pp. 19–33": "BRACIS 2026 · Sistemas Inteligentes · LNCS 17106 · pp. 19–33","GEOINFO 2025 · Proceedings of the XXV Brazilian Symposium on Geoinformatics": "GEOINFO 2025 · Anais do XXV Simpósio Brasileiro de Geoinformática","CNMAC 2024 · Proceedings publication, 11(1), pp. 1–2": "CNMAC 2024 · Publicação nos anais, 11(1), pp. 1–2","05 / RESUME": "05 / CURRÍCULO","Graph Neural Networks": "Redes Neurais de Grafos","Spatio-Temporal GNNs": "GNNs Espaço-Temporais","Graph spectral analysis": "Análise espectral de grafos","Python multiprocessing": "Multiprocessamento em Python","Statistical data analysis": "Análise estatística de dados","Web scraping": "Raspagem de dados (web scraping)","Lattes CV": "Currículo Lattes","Google Scholar profile ↗": "Perfil no Google Scholar ↗","Bibliographic name": "Nome bibliográfico","Evidence repository": "Repositório de comprovantes","Google Drive folder ↗": "Pasta do Google Drive ↗","Primary navigation": "Navegação principal","Switch language": "Trocar idioma","Animated atomic model in red and gray": "Modelo atômico animado em vermelho e cinza","Interactive network of drifting red and gray nodes": "Rede interativa de nós vermelhos e cinza em movimento","Project illustration": "Ilustração do projeto"};
-const norm=s=>s.replace(/\s+/g,' ').trim();
-const trText=base=>{const t=PT[norm(base)];return t===undefined?null:base.match(/^\s*/)[0]+t+base.match(/\s*$/)[0]};
-const trAttr=val=>{if(PT[val]!==undefined)return PT[val];const m=val.match(/^View (.+)$/);return m?'Ver '+(PT[m[1]]!==undefined?PT[m[1]]:m[1]):val};
-const trTitle=t=>t.split(' — ').map((p,i)=>i&&PT[p]!==undefined?PT[p]:p).join(' — ');
-const origText=new WeakMap(),origAttr=new WeakMap(),baseTitle=document.title,SKIP=new Set(['SCRIPT','STYLE','SVG','CANVAS','NOSCRIPT','TEXTAREA']);
-function textNodes(){
-  const out=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode(n){const p=n.parentElement;
-    return !p||SKIP.has(p.tagName.toUpperCase())||p.closest('[data-en][data-pt],.lang-toggle,[translate="no"]')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
-  while(w.nextNode())out.push(w.currentNode);return out
-}
-function translatePage(v){
-  for(const n of textNodes()){
-    const base=origText.has(n)?origText.get(n):n.nodeValue;
-    if(v==='en'){if(origText.has(n))n.nodeValue=base;continue}
-    const t=trText(base);if(t!==null){if(!origText.has(n))origText.set(n,base);n.nodeValue=t}
+
+(() => {
+  'use strict';
+
+  const langButton = document.querySelector('.lang-toggle');
+  const menu = document.querySelector('.mobile-menu');
+  const nav = document.querySelector('.site-nav');
+
+  let lang = sessionStorage.getItem('gfc-lang') === 'pt' ? 'pt' : 'en';
+
+  const PT = {
+    "ABOUT": "SOBRE",
+    "RESUME": "CURRÍCULO",
+    "PUBLICATIONS": "PUBLICAÇÕES",
+    "PROJECTS": "PROJETOS",
+    "Projects": "Projetos",
+    "Resume": "Currículo",
+    "Research": "Pesquisa",
+    "Publications": "Publicações",
+    "MAIN INTERESTS": "PRINCIPAIS INTERESSES",
+    "Complex Networks, Graph Neural Networks, Spatio-Temporal Learning, Machine Learning, Computational Physics.": "Redes Complexas, Redes Neurais de Grafos, Aprendizado Espaço-Temporal, Aprendizado de Máquina, Física Computacional.",
+    "01 / ABOUT": "01 / SOBRE",
+    "WELCOME TO MY PERSONAL PAGE": "BEM-VINDO À MINHA PÁGINA PESSOAL",
+    "Hello, I'm": "Olá, eu sou",
+    "I explore the structure and dynamics of complex systems through network science, machine learning, and mathematical modeling.": "Exploro a estrutura e a dinâmica de sistemas complexos por meio da ciência de redes, do aprendizado de máquina e da modelagem matemática.",
+    "PHYSICS × COMPUTER SCIENCE": "FÍSICA × CIÊNCIA DA COMPUTAÇÃO",
+    "AFFILIATION": "AFILIAÇÃO",
+    "M.Sc. student in Computer Science and CAPES fellow at the": "Mestrando em Ciência da Computação e bolsista CAPES na",
+    "Federal University of Ouro Preto (UFOP)": "Universidade Federal de Ouro Preto (UFOP)",
+    ". Researcher at the Intelligent Systems Computing Laboratory (CSILab), advised by Prof. Vander Luis de Souza Freitas.": ". Pesquisador no Laboratório de Computação de Sistemas Inteligentes (CSILab), orientado pelo Prof. Vander Luis de Souza Freitas.",
+    "RESEARCH INTERESTS": "INTERESSES DE PESQUISA",
+    "Graph Neural Networks, Spatio-Temporal Learning, Time-Series Forecasting, Complex Networks, Graph Spectral Analysis, Scientific Machine Learning, and Computational Physics.": "Redes Neurais de Grafos, Aprendizado Espaço-Temporal, Previsão de Séries Temporais, Redes Complexas, Análise Espectral de Grafos, Aprendizado de Máquina Científico e Física Computacional.",
+    "ACADEMIC DETAILS": "DETALHES ACADÊMICOS",
+    "Institution": "Instituição",
+    "Address": "Endereço",
+    "Campus Universitário Morro do Cruzeiro, Ouro Preto, Minas Gerais, Brazil": "Campus Universitário Morro do Cruzeiro, Ouro Preto, Minas Gerais, Brasil",
+    "Email": "E-mail",
+    "Advisor": "Orientador",
+    "CV (PDF) ↗": "Currículo (PDF) ↗",
+    "02 / CURRENT WORK": "02 / TRABALHO ATUAL",
+    "Research at the intersection of": "Pesquisa na interseção entre",
+    "graphs and time.": "grafos e tempo.",
+    "My master's research benchmarks spatio-temporal graph neural networks across heterogeneous graph domains, studying the effects of architecture, graph topology, spectral structure, and historical context on forecasting.": "Minha pesquisa de mestrado avalia redes neurais de grafos espaço-temporais em domínios de grafos heterogêneos, estudando os efeitos da arquitetura, da topologia do grafo, da estrutura espectral e do contexto histórico na previsão.",
+    "STGNN architectures in the published benchmark": "arquiteturas de STGNN no benchmark publicado",
+    "published academic contributions": "contribuições acadêmicas publicadas",
+    "Explore publications ↗": "Explorar publicações ↗",
+    "03 / NETWORK PLAYGROUND": "03 / LABORATÓRIO DE REDES",
+    "A living": "Uma rede",
+    "network.": "viva.",
+    "Stochastic communities drift upward. Nearby disconnected nodes form translucent edges. Move the cursor to gently reshape the neighborhoods.": "Comunidades estocásticas sobem à deriva. Nós desconectados próximos formam arestas translúcidas. Mova o cursor para remodelar suavemente as vizinhanças.",
+    "SBM · DYNAMIC PROXIMITY": "SBM · PROXIMIDADE DINÂMICA",
+    "Forecasting": "Previsão",
+    "Spatiotemporal GNN Forecasting": "Previsão com GNNs Espaço-Temporais",
+    "GitHub repository ↗": "Repositório no GitHub ↗",
+    "Epidemiological Models in Temporal Mobility Networks": "Modelos Epidemiológicos em Redes de Mobilidade Temporais",
+    "Network science": "Ciência de redes",
+    "Complex Networks": "Redes Complexas",
+    "Machine learning": "Aprendizado de máquina",
+    "Neural Networks and Deep Learning": "Redes Neurais e Aprendizado Profundo",
+    "Data science": "Ciência de dados",
+    "Data Mining": "Mineração de Dados",
+    "Computer vision": "Visão computacional",
+    "Digital Image Processing": "Processamento Digital de Imagens",
+    "Algorithms": "Algoritmos",
+    "Algorithm Design and Analysis": "Projeto e Análise de Algoritmos",
+    "Optimization": "Otimização",
+    "Introduction to Optimization": "Introdução à Otimização",
+    "Computational physics": "Física computacional",
+    "Physics": "Física",
+    "02 / RESEARCH": "02 / PESQUISA",
+    "2025 — PRESENT": "2025 — ATUAL",
+    "Spatiotemporal Graph Forecasting": "Previsão em Grafos Espaço-Temporais",
+    "Research repository ↗": "Repositório da pesquisa ↗",
+    "River-Level Forecasting": "Previsão de Nível de Rio",
+    "Temporal Mobility and Epidemiology": "Mobilidade Temporal e Epidemiologia",
+    "03 / PUBLICATIONS": "03 / PUBLICAÇÕES",
+    "BRACIS 2026 · Intelligent Systems · LNCS 17106 · pp. 19–33": "BRACIS 2026 · Sistemas Inteligentes · LNCS 17106 · pp. 19–33",
+    "GEOINFO 2025 · Proceedings of the XXV Brazilian Symposium on Geoinformatics": "GEOINFO 2025 · Anais do XXV Simpósio Brasileiro de Geoinformática",
+    "CNMAC 2024 · Proceedings publication, 11(1), pp. 1–2": "CNMAC 2024 · Publicação nos anais, 11(1), pp. 1–2",
+    "05 / RESUME": "05 / CURRÍCULO",
+    "Graph Neural Networks": "Redes Neurais de Grafos",
+    "Spatio-Temporal GNNs": "GNNs Espaço-Temporais",
+    "Graph spectral analysis": "Análise espectral de grafos",
+    "Python multiprocessing": "Multiprocessamento em Python",
+    "Statistical data analysis": "Análise estatística de dados",
+    "Web scraping": "Raspagem de dados (web scraping)",
+    "Lattes CV": "Currículo Lattes",
+    "Google Scholar profile ↗": "Perfil no Google Scholar ↗",
+    "Bibliographic name": "Nome bibliográfico",
+    "Evidence repository": "Repositório de comprovantes",
+    "Google Drive folder ↗": "Pasta do Google Drive ↗",
+    "Primary navigation": "Navegação principal",
+    "Switch language": "Trocar idioma",
+    "Animated atomic model in red and gray": "Modelo atômico animado em vermelho e cinza",
+    "Interactive network of drifting red and gray nodes": "Rede interativa de nós vermelhos e cinza em movimento",
+    "Project illustration": "Ilustração do projeto"
+  };
+
+  const norm = s => s.replace(/\s+/g, ' ').trim();
+
+  const trText = base => {
+    const t = PT[norm(base)];
+    return t === undefined
+      ? null
+      : base.match(/^\s*/)[0] + t + base.match(/\s*$/)[0];
+  };
+
+  const trAttr = val => {
+    if (PT[val] !== undefined) return PT[val];
+
+    const m = val.match(/^View (.+)$/);
+
+    return m
+      ? 'Ver ' + (PT[m[1]] !== undefined ? PT[m[1]] : m[1])
+      : val;
+  };
+
+  const trTitle = t =>
+    t.split(' — ')
+      .map((p, i) => i && PT[p] !== undefined ? PT[p] : p)
+      .join(' — ');
+
+  const origText = new WeakMap();
+  const origAttr = new WeakMap();
+  const baseTitle = document.title;
+
+  const SKIP = new Set([
+    'SCRIPT',
+    'STYLE',
+    'SVG',
+    'CANVAS',
+    'NOSCRIPT',
+    'TEXTAREA'
+  ]);
+
+  function textNodes() {
+    const out = [];
+
+    const w = document.createTreeWalker(
+      document.body,
+      NodeFilter.SHOW_TEXT,
+      {
+        acceptNode(n) {
+          const p = n.parentElement;
+
+          return !p ||
+            SKIP.has(p.tagName.toUpperCase()) ||
+            p.closest('[data-en][data-pt],.lang-toggle,[translate="no"]')
+            ? NodeFilter.FILTER_REJECT
+            : NodeFilter.FILTER_ACCEPT;
+        }
+      }
+    );
+
+    while (w.nextNode()) {
+      out.push(w.currentNode);
+    }
+
+    return out;
   }
-  document.querySelectorAll('[aria-label],[title],[alt]').forEach(el=>{
-    let o=origAttr.get(el);if(!o){o={};origAttr.set(el,o)}
-    for(const a of ['aria-label','title','alt']){if(!el.hasAttribute(a))continue;if(!(a in o))o[a]=el.getAttribute(a);el.setAttribute(a,v==='pt'?trAttr(o[a]):o[a])}
+
+  function translatePage(v) {
+    for (const n of textNodes()) {
+      const base = origText.has(n)
+        ? origText.get(n)
+        : n.nodeValue;
+
+      if (v === 'en') {
+        if (origText.has(n)) {
+          n.nodeValue = base;
+        }
+        continue;
+      }
+
+      const t = trText(base);
+
+      if (t !== null) {
+        if (!origText.has(n)) {
+          origText.set(n, base);
+        }
+
+        n.nodeValue = t;
+      }
+    }
+
+    document
+      .querySelectorAll('[aria-label],[title],[alt]')
+      .forEach(el => {
+        let o = origAttr.get(el);
+
+        if (!o) {
+          o = {};
+          origAttr.set(el, o);
+        }
+
+        for (const a of ['aria-label', 'title', 'alt']) {
+          if (!el.hasAttribute(a)) continue;
+
+          if (!(a in o)) {
+            o[a] = el.getAttribute(a);
+          }
+
+          el.setAttribute(
+            a,
+            v === 'pt' ? trAttr(o[a]) : o[a]
+          );
+        }
+      });
+
+    document.title = v === 'pt'
+      ? trTitle(baseTitle)
+      : baseTitle;
+  }
+
+  window.gfcMissing = () => {
+    const m = new Set();
+
+    for (const n of textNodes()) {
+      const t = norm(n.nodeValue);
+
+      if (
+        /[A-Za-z]{3}/.test(t) &&
+        trText(n.nodeValue) === null &&
+        !origText.has(n)
+      ) {
+        m.add(t);
+      }
+    }
+
+    return [...m];
+  };
+
+  function setLang(v) {
+    lang = v;
+
+    sessionStorage.setItem('gfc-lang', v);
+    document.documentElement.lang = v;
+
+    document
+      .querySelectorAll('[data-en][data-pt]')
+      .forEach(el => {
+        el.textContent = el.dataset[v];
+      });
+
+    translatePage(v);
+
+    if (langButton) {
+      langButton.textContent = v === 'en' ? 'PT ↗' : 'EN ↗';
+    }
+  }
+
+  setLang(lang);
+
+  if (langButton) {
+    langButton.addEventListener('click', () => {
+      setLang(lang === 'en' ? 'pt' : 'en');
+    });
+  }
+
+  if (menu && nav) {
+    menu.addEventListener('click', () => {
+      const on = nav.classList.toggle('open');
+      menu.setAttribute('aria-expanded', String(on));
+    });
+  }
+
+  const year = document.querySelector('#year');
+
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
+
+  const reduced = matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
+
+  const observer = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+
+  document.querySelectorAll('.reveal').forEach(el => {
+    if (reduced) {
+      el.classList.add('visible');
+    } else {
+      observer.observe(el);
+    }
   });
-  document.title=v==='pt'?trTitle(baseTitle):baseTitle
-}
-window.gfcMissing=()=>{const m=new Set();for(const n of textNodes()){const t=norm(n.nodeValue);if(/[A-Za-z]{3}/.test(t)&&trText(n.nodeValue)===null&&!origText.has(n))m.add(t)}return [...m]};
-function setLang(v){lang=v;sessionStorage.setItem('gfc-lang',v);document.documentElement.lang=v;document.querySelectorAll('[data-en][data-pt]').forEach(el=>{el.textContent=el.dataset[v]});translatePage(v);langButton.textContent=v==='en'?'PT ↗':'EN ↗'}setLang(lang);
-langButton.addEventListener('click',()=>setLang(lang==='en'?'pt':'en'));if(menu)menu.addEventListener('click',()=>{const on=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(on))});const year=document.querySelector('#year');if(year)year.textContent=new Date().getFullYear();
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(e=>{if(reduced)e.classList.add('visible');else observer.observe(e)});
-// Project cover icons: custom vector symbols, using red and gray only.
-const I={red:'#b52735',gray:'#909090',light:'#d0d0d0'};
-function paintIcon(el){let s='';const l=(a,b,c,d,col=I.gray)=>`<path d="M${a} ${b}L${c} ${d}" stroke="${col}" stroke-width="2" fill="none"/>`;const dot=(x,y,r=5,col=I.red)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`;const path=(d,col=I.red,w=2)=>`<path d="${d}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
-switch(el.dataset.icon){
-case 'stgnn':{let pts=[[26,31],[78,21],[127,46],[42,95],[96,105],[133,100]];[[0,1],[1,2],[0,3],[1,4],[2,5],[3,4],[4,5],[1,3]].forEach(([a,b])=>s+=l(...pts[a],...pts[b],I.light));pts.forEach(([x,y],i)=>{s+=dot(x,y,i===1?8:5,i===1?I.red:I.gray);s+=path(`M${x-11} ${y-11}l5 -5 4 3 5 -8`,I.red,1.3)});break;}
-case 'epidemic':s+=`<circle cx="80" cy="67" r="39" fill="none" stroke="${I.gray}" stroke-width="3"/>`+dot(66,58,4)+dot(94,58,4)+path('M60 82Q80 67 100 82')+path('M54 35l-6 -9 M112 35l6 -9',I.gray)+`<rect x="67" y="78" width="26" height="15" rx="3" fill="${I.red}" opacity=".35"/>`;break;
-case 'network':{let pts=[[80,15],[36,52],[125,53],[57,105],[105,114],[18,100]];[[0,1],[0,2],[1,3],[1,5],[2,4],[3,4],[4,5],[0,4]].forEach(([a,b])=>s+=l(...pts[a],...pts[b]));pts.forEach(([x,y],i)=>s+=dot(x,y,i===0?10:5,i===0?I.red:I.gray));break;}
-case 'brain':s+=path('M75 108C40 117 35 94 41 80C22 62 43 39 58 43C57 23 80 19 80 38C89 21 111 27 111 44C138 49 139 76 119 85C125 105 98 114 82 106M80 38L80 105M51 65L70 76M105 59L91 81',I.red,3);break;
-case 'data':s+=path('M26 111L26 24M26 111L139 111',I.gray,2);[22,42,61,33,79].forEach((h,i)=>s+=`<rect x="${38+i*20}" y="${111-h}" width="11" height="${h}" rx="2" fill="${i%2?I.gray:I.red}" opacity=".77"/>`);break;
-case 'image':s+=`<rect x="33" y="23" width="94" height="94" rx="6" fill="none" stroke="${I.gray}" stroke-width="3"/>`+path('M39 101L65 72L82 87L103 56L122 102')+dot(61,51,8);break;
-case 'algorithm':s+=`<rect x="61" y="16" width="40" height="27" rx="4" fill="none" stroke="${I.red}" stroke-width="2"/><rect x="30" y="84" width="41" height="29" rx="4" fill="none" stroke="${I.gray}" stroke-width="2"/><rect x="90" y="84" width="41" height="29" rx="4" fill="none" stroke="${I.gray}" stroke-width="2"/>`+path('M80 43V62H51V84M80 62H110V84',I.red);break;
-case 'optimize':s+=path('M28 110L28 24M28 110L140 110',I.gray)+path('M38 96Q65 24 91 55T135 34',I.red,3)+dot(103,51,9);break;
-case 'atom':s+=`<ellipse cx="80" cy="70" rx="64" ry="24" fill="none" stroke="${I.gray}" stroke-width="2" transform="rotate(-38 80 70)"/><ellipse cx="80" cy="70" rx="64" ry="24" fill="none" stroke="${I.red}" stroke-width="2" transform="rotate(38 80 70)"/><ellipse cx="80" cy="70" rx="64" ry="24" fill="none" stroke="${I.gray}" stroke-width="2" transform="rotate(90 80 70)"/>`+dot(80,70,9)+dot(127,43,5,I.gray);break;
-}el.innerHTML=s;}
-document.querySelectorAll('.project-icon').forEach(paintIcon);
+
 })();
