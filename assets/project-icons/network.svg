@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" role="img" aria-label="Complex network topology with highlighted hubs">
+<line x1="30" y1="45" x2="56" y2="28" stroke="#d0d0d0" stroke-width="1.75" stroke-linecap="round" />
+<line x1="30" y1="45" x2="42" y2="85" stroke="#d0d0d0" stroke-width="1.75" stroke-linecap="round" />
+<line x1="30" y1="45" x2="58" y2="66" stroke="#d0d0d0" stroke-width="1.75" stroke-linecap="round" />
+<line x1="56" y1="28" x2="80" y2="54" stroke="#d0d0d0" stroke-width="1.75" stroke-linecap="round" />
+<line x1="56" y1="28" x2="58" y2="66" stroke="#d0d0d0" stroke-width="1.75" stroke-linecap="round" />
+<line x1="80" y1="54" x2="105" y2="32" stroke="#d0d0d0" stroke-width="1.75" stroke-linecap="round" />
+<line x1="80" y1="54" x2="126" y2="60" stroke="#d0d0d0" stroke-width="1.75" stroke-linecap="round" />
+<line x1="80" y1="54" x2="112" y2="96" stroke="#d0d0d0" stroke-width="1.75" stroke-linecap="round" />
+<line x1="80" y1="54" x2="58" y2="66" stroke="#d0d0d0" stroke-width="1.75" stroke-linecap="round" />
+<line x1="42" y1="85" x2="68" y2="108" stroke="#d0d0d0" stroke-width="1.75" stroke-linecap="round" />
+<line x1="42" y1="85" x2="58" y2="66" stroke="#d0d0d0" stroke-width="1.75" stroke-linecap="round" />
+<line x1="68" y1="108" x2="89" y2="111" stroke="#d0d0d0" stroke-width="1.75" stroke-linecap="round" />
+<line x1="68" y1="108" x2="58" y2="66" stroke="#d0d0d0" stroke-width="1.75" stroke-linecap="round" />
+<line x1="105" y1="32" x2="126" y2="60" stroke="#d0d0d0" stroke-width="1.75" stroke-linecap="round" />
+<line x1="126" y1="60" x2="112" y2="96" stroke="#d0d0d0" stroke-width="1.75" stroke-linecap="round" />
+<line x1="126" y1="60" x2="132" y2="113" stroke="#d0d0d0" stroke-width="1.75" stroke-linecap="round" />
+<line x1="112" y1="96" x2="89" y2="111" stroke="#d0d0d0" stroke-width="1.75" stroke-linecap="round" />
+<line x1="112" y1="96" x2="132" y2="113" stroke="#d0d0d0" stroke-width="1.75" stroke-linecap="round" />
+<line x1="89" y1="111" x2="132" y2="113" stroke="#d0d0d0" stroke-width="1.75" stroke-linecap="round" />
+<line x1="58" y1="66" x2="80" y2="54" stroke="#d0d0d0" stroke-width="1.75" stroke-linecap="round" />
+<circle cx="30" cy="45" r="4.4" fill="#909090" stroke="none" stroke-width="0"/>
+<circle cx="56" cy="28" r="5.1" fill="#909090" stroke="none" stroke-width="0"/>
+<circle cx="80" cy="54" r="6.7" fill="#b52735" stroke="none" stroke-width="0"/>
+<circle cx="42" cy="85" r="5.1" fill="#909090" stroke="none" stroke-width="0"/>
+<circle cx="68" cy="108" r="5.1" fill="#909090" stroke="none" stroke-width="0"/>
+<circle cx="105" cy="32" r="5.1" fill="#909090" stroke="none" stroke-width="0"/>
+<circle cx="126" cy="60" r="5.1" fill="#909090" stroke="none" stroke-width="0"/>
+<circle cx="112" cy="96" r="5.1" fill="#b52735" stroke="none" stroke-width="0"/>
+<circle cx="89" cy="111" r="5.1" fill="#909090" stroke="none" stroke-width="0"/>
+<circle cx="58" cy="66" r="6.7" fill="#b52735" stroke="none" stroke-width="0"/>
+<circle cx="132" cy="113" r="4.4" fill="#909090" stroke="none" stroke-width="0"/>
+</svg>

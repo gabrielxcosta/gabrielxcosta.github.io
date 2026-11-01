@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" role="img" aria-label="Fully connected multilayer perceptron with two hidden layers">
+<line x1="23" y1="40" x2="59" y2="28" stroke="#d0d0d0" stroke-width="1.1" stroke-linecap="round" opacity=".58"/>
+<line x1="23" y1="40" x2="59" y2="53" stroke="#d0d0d0" stroke-width="1.1" stroke-linecap="round" opacity=".58"/>
+<line x1="23" y1="40" x2="59" y2="78" stroke="#d0d0d0" stroke-width="1.1" stroke-linecap="round" opacity=".58"/>
+<line x1="23" y1="40" x2="59" y2="103" stroke="#d0d0d0" stroke-width="1.1" stroke-linecap="round" opacity=".58"/>
+<line x1="23" y1="70" x2="59" y2="28" stroke="#d0d0d0" stroke-width="1.1" stroke-linecap="round" opacity=".58"/>
+<line x1="23" y1="70" x2="59" y2="53" stroke="#d0d0d0" stroke-width="1.1" stroke-linecap="round" opacity=".58"/>
+<line x1="23" y1="70" x2="59" y2="78" stroke="#d0d0d0" stroke-width="1.1" stroke-linecap="round" opacity=".58"/>
+<line x1="23" y1="70" x2="59" y2="103" stroke="#d0d0d0" stroke-width="1.1" stroke-linecap="round" opacity=".58"/>
+<line x1="23" y1="100" x2="59" y2="28" stroke="#d0d0d0" stroke-width="1.1" stroke-linecap="round" opacity=".58"/>
+<line x1="23" y1="100" x2="59" y2="53" stroke="#d0d0d0" stroke-width="1.1" stroke-linecap="round" opacity=".58"/>
+<line x1="23" y1="100" x2="59" y2="78" stroke="#d0d0d0" stroke-width="1.1" stroke-linecap="round" opacity=".58"/>
+<line x1="23" y1="100" x2="59" y2="103" stroke="#d0d0d0" stroke-width="1.1" stroke-linecap="round" opacity=".58"/>
+<line x1="59" y1="28" x2="99" y2="28" stroke="#d0d0d0" stroke-width="1.1" stroke-linecap="round" opacity=".58"/>
+<line x1="59" y1="28" x2="99" y2="53" stroke="#d0d0d0" stroke-width="1.1" stroke-linecap="round" opacity=".58"/>
+<line x1="59" y1="28" x2="99" y2="78" stroke="#d0d0d0" stroke-width="1.1" stroke-linecap="round" opacity=".58"/>
+<line x1="59" y1="28" x2="99" y2="103" stroke="#d0d0d0" stroke-width="1.1" stroke-linecap="round" opacity=".58"/>
+<line x1="59" y1="53" x2="99" y2="28" stroke="#d0d0d0" stroke-width="1.1" stroke-linecap="round" opacity=".58"/>
+<line x1="59" y1="53" x2="99" y2="53" stroke="#d0d0d0" stroke-width="1.1" stroke-linecap="round" opacity=".58"/>
+<line x1="59" y1="53" x2="99" y2="78" stroke="#d0d0d0" stroke-width="1.1" stroke-linecap="round" opacity=".58"/>
+<line x1="59" y1="53" x2="99" y2="103" stroke="#d0d0d0" stroke-width="1.1" stroke-linecap="round" opacity=".58"/>
+<line x1="59" y1="78" x2="99" y2="28" stroke="#d0d0d0" stroke-width="1.1" stroke-linecap="round" opacity=".58"/>
+<line x1="59" y1="78" x2="99" y2="53" stroke="#d0d0d0" stroke-width="1.1" stroke-linecap="round" opacity=".58"/>
+<line x1="59" y1="78" x2="99" y2="78" stroke="#d0d0d0" stroke-width="1.1" stroke-linecap="round" opacity=".58"/>
+<line x1="59" y1="78" x2="99" y2="103" stroke="#d0d0d0" stroke-width="1.1" stroke-linecap="round" opacity=".58"/>
+<line x1="59" y1="103" x2="99" y2="28" stroke="#d0d0d0" stroke-width="1.1" stroke-linecap="round" opacity=".58"/>
+<line x1="59" y1="103" x2="99" y2="53" stroke="#d0d0d0" stroke-width="1.1" stroke-linecap="round" opacity=".58"/>
+<line x1="59" y1="103" x2="99" y2="78" stroke="#d0d0d0" stroke-width="1.1" stroke-linecap="round" opacity=".58"/>
+<line x1="59" y1="103" x2="99" y2="103" stroke="#d0d0d0" stroke-width="1.1" stroke-linecap="round" opacity=".58"/>
+<line x1="99" y1="28" x2="137" y2="53" stroke="#d0d0d0" stroke-width="1.1" stroke-linecap="round" opacity=".58"/>
+<line x1="99" y1="28" x2="137" y2="83" stroke="#d0d0d0" stroke-width="1.1" stroke-linecap="round" opacity=".58"/>
+<line x1="99" y1="53" x2="137" y2="53" stroke="#d0d0d0" stroke-width="1.1" stroke-linecap="round" opacity=".58"/>
+<line x1="99" y1="53" x2="137" y2="83" stroke="#d0d0d0" stroke-width="1.1" stroke-linecap="round" opacity=".58"/>
+<line x1="99" y1="78" x2="137" y2="53" stroke="#d0d0d0" stroke-width="1.1" stroke-linecap="round" opacity=".58"/>
+<line x1="99" y1="78" x2="137" y2="83" stroke="#d0d0d0" stroke-width="1.1" stroke-linecap="round" opacity=".58"/>
+<line x1="99" y1="103" x2="137" y2="53" stroke="#d0d0d0" stroke-width="1.1" stroke-linecap="round" opacity=".58"/>
+<line x1="99" y1="103" x2="137" y2="83" stroke="#d0d0d0" stroke-width="1.1" stroke-linecap="round" opacity=".58"/>
+<circle cx="23" cy="40" r="5" fill="#909090" stroke="none" stroke-width="0"/>
+<circle cx="23" cy="70" r="5" fill="#909090" stroke="none" stroke-width="0"/>
+<circle cx="23" cy="100" r="5" fill="#909090" stroke="none" stroke-width="0"/>
+<circle cx="59" cy="28" r="5.3" fill="#b52735" stroke="none" stroke-width="0"/>
+<circle cx="59" cy="53" r="5.3" fill="#b52735" stroke="none" stroke-width="0"/>
+<circle cx="59" cy="78" r="5.3" fill="#b52735" stroke="none" stroke-width="0"/>
+<circle cx="59" cy="103" r="5.3" fill="#b52735" stroke="none" stroke-width="0"/>
+<circle cx="99" cy="28" r="5.3" fill="#b52735" stroke="none" stroke-width="0"/>
+<circle cx="99" cy="53" r="5.3" fill="#b52735" stroke="none" stroke-width="0"/>
+<circle cx="99" cy="78" r="5.3" fill="#b52735" stroke="none" stroke-width="0"/>
+<circle cx="99" cy="103" r="5.3" fill="#b52735" stroke="none" stroke-width="0"/>
+<circle cx="137" cy="53" r="5" fill="#909090" stroke="none" stroke-width="0"/>
+<circle cx="137" cy="83" r="5" fill="#909090" stroke="none" stroke-width="0"/>
+</svg>

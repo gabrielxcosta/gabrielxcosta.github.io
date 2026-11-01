@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" role="img" aria-label="Optimization convex curve with true minimum">
+<line x1="25" y1="112" x2="141" y2="112" stroke="#909090" stroke-width="1.8" stroke-linecap="round" />
+<line x1="25" y1="112" x2="25" y2="22" stroke="#909090" stroke-width="1.8" stroke-linecap="round" />
+<path d="M37 35 Q90 131 141 35" fill="none" stroke="#b52735" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" />
+<line x1="89" y1="81" x2="89" y2="112" stroke="#d0d0d0" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="3 4"/>
+<circle cx="89" cy="83" r="5.7" fill="#b52735" stroke="none" stroke-width="0"/>
+</svg>

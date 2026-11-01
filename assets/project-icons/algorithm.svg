@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" role="img" aria-label="Branching algorithm flowchart">
+<rect x="63" y="13" width="34" height="20" rx="4" fill="none" stroke="#b52735" stroke-width="2.1"/>
+<line x1="80" y1="33" x2="80" y2="46" stroke="#b52735" stroke-width="1.9" stroke-linecap="round" />
+<path d="M80 45 L103 68 L80 91 L57 68 Z" fill="none" stroke="#909090" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M80 91V106 H48 V112" fill="none" stroke="#909090" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M103 68 H122 V112" fill="none" stroke="#909090" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="31" y="112" width="34" height="18" rx="3" fill="none" stroke="#909090" stroke-width="1.7"/>
+<rect x="105" y="112" width="34" height="18" rx="3" fill="none" stroke="#909090" stroke-width="1.7"/>
+<circle cx="80" cy="68" r="2" fill="#b52735" stroke="none" stroke-width="0"/>
+</svg>
