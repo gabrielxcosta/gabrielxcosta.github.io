@@ -1,4 +1,3 @@
-
 (() => {
   'use strict';
 
@@ -17,9 +16,18 @@
     "Resume": "Currículo",
     "Research": "Pesquisa",
     "Publications": "Publicações",
+
+    "01 / ABOUT": "01 / SOBRE",
+    "02 / CURRENT WORK": "02 / TRABALHO ATUAL",
+    "03 / NETWORK PLAYGROUND": "03 / LABORATÓRIO DE REDES",
+    "04 / RESUME": "04 / CURRÍCULO",
+    "05 / PUBLICATIONS": "05 / PUBLICAÇÕES",
+    "06 / GITHUB": "06 / GITHUB",
+    "07 / RESEARCH": "07 / PESQUISA",
+    "02 / RESEARCH": "02 / PESQUISA",
+
     "MAIN INTERESTS": "PRINCIPAIS INTERESSES",
     "Complex Networks, Graph Neural Networks, Spatio-Temporal Learning, Machine Learning, Computational Physics.": "Redes Complexas, Redes Neurais de Grafos, Aprendizado Espaço-Temporal, Aprendizado de Máquina, Física Computacional.",
-    "01 / ABOUT": "01 / SOBRE",
     "WELCOME TO MY PERSONAL PAGE": "BEM-VINDO À MINHA PÁGINA PESSOAL",
     "Hello, I'm": "Olá, eu sou",
     "I explore the structure and dynamics of complex systems through network science, machine learning, and mathematical modeling.": "Exploro a estrutura e a dinâmica de sistemas complexos por meio da ciência de redes, do aprendizado de máquina e da modelagem matemática.",
@@ -37,14 +45,12 @@
     "Email": "E-mail",
     "Advisor": "Orientador",
     "CV (PDF) ↗": "Currículo (PDF) ↗",
-    "02 / CURRENT WORK": "02 / TRABALHO ATUAL",
     "Research at the intersection of": "Pesquisa na interseção entre",
     "graphs and time.": "grafos e tempo.",
     "My master's research benchmarks spatio-temporal graph neural networks across heterogeneous graph domains, studying the effects of architecture, graph topology, spectral structure, and historical context on forecasting.": "Minha pesquisa de mestrado avalia redes neurais de grafos espaço-temporais em domínios de grafos heterogêneos, estudando os efeitos da arquitetura, da topologia do grafo, da estrutura espectral e do contexto histórico na previsão.",
     "STGNN architectures in the published benchmark": "arquiteturas de STGNN no benchmark publicado",
     "published academic contributions": "contribuições acadêmicas publicadas",
     "Explore publications ↗": "Explorar publicações ↗",
-    "03 / NETWORK PLAYGROUND": "03 / LABORATÓRIO DE REDES",
     "A living": "Uma rede",
     "network.": "viva.",
     "Stochastic communities drift upward. Nearby disconnected nodes form translucent edges. Move the cursor to gently reshape the neighborhoods.": "Comunidades estocásticas sobem à deriva. Nós desconectados próximos formam arestas translúcidas. Mova o cursor para remodelar suavemente as vizinhanças.",
@@ -67,17 +73,14 @@
     "Introduction to Optimization": "Introdução à Otimização",
     "Computational physics": "Física computacional",
     "Physics": "Física",
-    "02 / RESEARCH": "02 / PESQUISA",
     "2025 — PRESENT": "2025 — ATUAL",
     "Spatiotemporal Graph Forecasting": "Previsão em Grafos Espaço-Temporais",
     "Research repository ↗": "Repositório da pesquisa ↗",
     "River-Level Forecasting": "Previsão de Nível de Rio",
     "Temporal Mobility and Epidemiology": "Mobilidade Temporal e Epidemiologia",
-    "03 / PUBLICATIONS": "03 / PUBLICAÇÕES",
     "BRACIS 2026 · Intelligent Systems · LNCS 17106 · pp. 19–33": "BRACIS 2026 · Sistemas Inteligentes · LNCS 17106 · pp. 19–33",
     "GEOINFO 2025 · Proceedings of the XXV Brazilian Symposium on Geoinformatics": "GEOINFO 2025 · Anais do XXV Simpósio Brasileiro de Geoinformática",
     "CNMAC 2024 · Proceedings publication, 11(1), pp. 1–2": "CNMAC 2024 · Publicação nos anais, 11(1), pp. 1–2",
-    "05 / RESUME": "05 / CURRÍCULO",
     "Graph Neural Networks": "Redes Neurais de Grafos",
     "Spatio-Temporal GNNs": "GNNs Espaço-Temporais",
     "Graph spectral analysis": "Análise espectral de grafos",
@@ -100,6 +103,7 @@
 
   const trText = base => {
     const t = PT[norm(base)];
+
     return t === undefined
       ? null
       : base.match(/^\s*/)[0] + t + base.match(/\s*$/)[0];
@@ -169,6 +173,7 @@
         if (origText.has(n)) {
           n.nodeValue = base;
         }
+
         continue;
       }
 
